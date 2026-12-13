@@ -1,7 +1,7 @@
 # C# async/await benchmark ölçümü
 
 Task ve ValueTask cache-hit performansı ile sıralı ve paralel await süre karşılaştırması (.NET 10, BenchmarkDotNet). Ölçümlerin anlatımı ve yorumları YapayKod'daki makalede:
-MAKALE_URL
+https://yapaykod.com/t/83
 
 Bu depo, makaledeki her sayıyı kendi bilgisayarında yeniden üretebilmen için var.
 
