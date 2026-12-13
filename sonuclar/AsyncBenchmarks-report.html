@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>AsyncBenchmarks-20261213-081907</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.10251)
+AMD Ryzen 9 7950X 4.50GHz, 1 CPU, 32 logical and 16 physical cores
+.NET SDK 10.0.201
+  [Host]   : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v4
+  ShortRun : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v4
+</code></pre>
+<pre><code>Job=ShortRun  IterationCount=10  LaunchCount=1  
+WarmupCount=3  
+</code></pre>
+
+<table>
+<thead><tr><th>Method     </th><th>Mean        </th><th>Error    </th><th>StdDev   </th><th>Ratio  </th><th>RatioSD</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>TaskCacheHit</td><td>7.280 ns</td><td>0.0305 ns</td><td>0.0182 ns</td><td>1.00</td><td>0.00</td><td>-</td><td>NA</td>
+</tr><tr><td>ValueTaskCacheHit</td><td>6.874 ns</td><td>0.0838 ns</td><td>0.0555 ns</td><td>0.94</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>SequentialAwait</td><td>189,415,356.667 ns</td><td>756,040.5547 ns</td><td>500,074.0160 ns</td><td>26,019,810.43</td><td>89,821.27</td><td>976 B</td><td>NA</td>
+</tr><tr><td>ParallelWhenAll</td><td>62,575,383.333 ns</td><td>605,204.8901 ns</td><td>360,147.7227 ns</td><td>8,595,921.90</td><td>51,138.48</td><td>1136 B</td><td>NA</td>
+</tr></tbody></table>
+</body>
+</html>
